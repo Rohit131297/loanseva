@@ -11,4 +11,73 @@
 <div class="mt-8"><h2 class="text-xl font-bold text-slate-900">Home loan options</h2><p class="mt-2 text-slate-600 leading-7">New home purchase, ready or under-construction property (subject to lender and project checks), home loan balance transfer and eligible top-up facilities.</p></div><div class="mt-8"><h2 class="text-xl font-bold text-slate-900">Basic documents</h2><p class="mt-2 text-slate-600 leading-7">Typically requested documents include PAN, Aadhaar or other identity/address proof, income proof, bank statements and property documents. Exact requirements vary by lender and case.</p></div><div class="mt-8"><h2 class="text-xl font-bold text-slate-900">How we assist</h2><p class="mt-2 text-slate-600 leading-7">We discuss your requirement, help review basic eligibility, explain lender options and guide you through documentation and application follow-up.</p></div>
 <section id="search-faq" class="mt-10 border-t border-slate-200 pt-8"><h2 class="text-2xl font-extrabold text-slate-900">Common Home Loan Questions</h2><div class="mt-5 space-y-5"><div><h3 class="font-bold text-slate-900">How can I apply for a home loan in Mumbai?</h3><p class="text-slate-600 mt-2 leading-7">Call or WhatsApp 7972048818 to discuss the property, loan amount and applicant profile. We can guide you on documents and lender application steps.</p></div><div><h3 class="font-bold text-slate-900">Can I transfer my existing home loan to another bank?</h3><p class="text-slate-600 mt-2 leading-7">A home loan balance transfer may be available subject to the new lender's eligibility, property and repayment checks.</p></div><div><h3 class="font-bold text-slate-900">Do you help with home loans in Thane and Navi Mumbai?</h3><p class="text-slate-600 mt-2 leading-7">We provide loan application guidance for customers in Mumbai, Thane, Navi Mumbai and nearby service areas. Lender coverage varies by product and location.</p></div></div><p class="text-xs text-slate-500 mt-6">Serving enquiries from Goregaon East, Mumbai, Thane, Navi Mumbai, Vasai-Virar and Raigad. Availability depends on lender and product coverage.</p></section>
 <div class="mt-10 p-6 rounded-xl bg-blue-50"><h2 class="font-bold text-xl">Need help with your loan application?</h2><p class="text-slate-600 mt-2">Contact us to discuss your requirement. Eligibility, interest rates, charges, loan amount and approval are determined by the lender after verification.</p><div class="flex flex-wrap gap-3 mt-5"><a href="tel:+917972048818" class="bg-blue-700 text-white rounded-lg px-5 py-3 font-bold">Call 7972048818</a><a href="https://wa.me/917972048818?text=Hello%2C%20I%20want%20to%20know%20about%20Home%20Loan%20Assistance%20in%20Mumbai" class="bg-emerald-600 text-white rounded-lg px-5 py-3 font-bold">WhatsApp</a></div></div>
+
+<section id="loan-tools" class="mt-10 border-t border-slate-200 pt-8">
+<h2 class="text-2xl font-extrabold text-slate-900">Home Loan EMI & Eligibility Calculator</h2>
+<p class="mt-2 text-slate-600 leading-7">Use these free calculators for an indicative estimate. Actual eligibility, rate, tenure and EMI depend on the lender's assessment.</p>
+<div class="grid md:grid-cols-2 gap-5 mt-6">
+<div class="bg-slate-50 border rounded-xl p-5">
+<h3 class="font-bold text-lg text-slate-900">1. Calculate your monthly EMI</h3>
+<label class="block text-sm font-semibold mt-4" for="loanAmount">Loan amount (₹)</label><input id="loanAmount" type="number" min="100000" value="4000000" class="w-full mt-1 p-3 border rounded-lg">
+<label class="block text-sm font-semibold mt-3" for="loanRate">Annual interest rate (%)</label><input id="loanRate" type="number" min="1" max="30" step="0.1" value="8.5" class="w-full mt-1 p-3 border rounded-lg">
+<label class="block text-sm font-semibold mt-3" for="loanYears">Loan tenure (years)</label><input id="loanYears" type="number" min="1" max="30" value="20" class="w-full mt-1 p-3 border rounded-lg">
+<button type="button" onclick="calculateEMI()" class="mt-4 bg-blue-700 text-white rounded-lg px-5 py-3 font-bold">Calculate EMI</button>
+<p id="emiResult" aria-live="polite" class="mt-4 font-bold text-blue-800">Estimated EMI: ₹34,713 / month</p>
+</div>
+<div class="bg-slate-50 border rounded-xl p-5">
+<h3 class="font-bold text-lg text-slate-900">2. Check indicative loan eligibility</h3>
+<label class="block text-sm font-semibold mt-4" for="monthlyIncome">Monthly take-home income (₹)</label><input id="monthlyIncome" type="number" min="0" value="75000" class="w-full mt-1 p-3 border rounded-lg">
+<label class="block text-sm font-semibold mt-3" for="existingEMI">Existing monthly EMIs (₹)</label><input id="existingEMI" type="number" min="0" value="5000" class="w-full mt-1 p-3 border rounded-lg">
+<label class="block text-sm font-semibold mt-3" for="eligRate">Assumed annual interest rate (%)</label><input id="eligRate" type="number" min="1" max="30" step="0.1" value="8.5" class="w-full mt-1 p-3 border rounded-lg">
+<label class="block text-sm font-semibold mt-3" for="eligYears">Assumed tenure (years)</label><input id="eligYears" type="number" min="1" max="30" value="20" class="w-full mt-1 p-3 border rounded-lg">
+<button type="button" onclick="calculateEligibility()" class="mt-4 bg-blue-700 text-white rounded-lg px-5 py-3 font-bold">Estimate eligibility</button>
+<p id="eligResult" aria-live="polite" class="mt-4 font-bold text-blue-800">Indicative eligible loan: ₹—</p>
+<p class="text-xs text-slate-500 mt-2">Illustration assumes total EMI capacity of 50% of take-home income. Lenders may use different criteria.</p>
+</div></div>
+</section>
+<section class="mt-10 border-t border-slate-200 pt-8">
+<h2 class="text-2xl font-extrabold text-slate-900">Documents usually required</h2>
+<div class="grid sm:grid-cols-2 gap-4 mt-5">
+<div class="bg-white border rounded-xl p-5"><h3 class="font-bold">Salaried applicants</h3><ul class="list-disc pl-5 mt-2 text-slate-600 leading-7"><li>PAN and identity/address proof</li><li>Recent salary slips</li><li>Recent bank statements</li><li>Form 16 / income-tax documents, if requested</li></ul></div>
+<div class="bg-white border rounded-xl p-5"><h3 class="font-bold">Self-employed applicants</h3><ul class="list-disc pl-5 mt-2 text-slate-600 leading-7"><li>PAN and identity/address proof</li><li>Business proof and financial statements</li><li>Income-tax returns, if requested</li><li>Recent bank statements</li></ul></div>
+</div><p class="text-xs text-slate-500 mt-3">Property papers and additional documents may be required. The lender confirms the final checklist.</p>
+</section>
+<section class="mt-10 border-t border-slate-200 pt-8">
+<h2 class="text-2xl font-extrabold text-slate-900">Request a Home Loan Call Back</h2>
+<p class="text-slate-600 mt-2">Share basic details to start a discussion. Do not enter PAN, Aadhaar, bank account details or other sensitive documents here.</p>
+<div class="grid sm:grid-cols-2 gap-4 mt-5">
+<div><label for="leadName" class="block text-sm font-semibold">Your name</label><input id="leadName" class="w-full mt-1 p-3 border rounded-lg" placeholder="Enter your name"></div>
+<div><label for="leadPhone" class="block text-sm font-semibold">Mobile number</label><input id="leadPhone" type="tel" class="w-full mt-1 p-3 border rounded-lg" placeholder="10-digit mobile number"></div>
+<div><label for="leadCity" class="block text-sm font-semibold">Property location</label><input id="leadCity" class="w-full mt-1 p-3 border rounded-lg" placeholder="e.g. Thane / Navi Mumbai"></div>
+<div><label for="leadAmount" class="block text-sm font-semibold">Approx. loan amount (₹)</label><input id="leadAmount" type="number" min="0" class="w-full mt-1 p-3 border rounded-lg" placeholder="e.g. 3500000"></div>
+</div>
+<button type="button" onclick="sendHomeLoanLead()" class="mt-5 bg-emerald-600 text-white rounded-lg px-5 py-3 font-bold">Send enquiry on WhatsApp</button>
+<p id="leadError" role="alert" class="text-sm text-red-700 mt-2"></p>
+<p class="text-xs text-slate-500 mt-3">By sending an enquiry, you choose to contact us on WhatsApp. This does not submit a loan application or guarantee approval.</p>
+</section>
+<script>
+function moneyINR(n){return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n);}
+function getNum(id){return Number(document.getElementById(id).value);}
+function calculateEMI(){
+ const p=getNum('loanAmount'), annual=getNum('loanRate'), years=getNum('loanYears'), r=annual/1200, n=years*12;
+ if(!(p>0&&annual>0&&years>0)){document.getElementById('emiResult').textContent='Please enter valid loan amount, rate and tenure.';return;}
+ const emi=p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+ document.getElementById('emiResult').textContent='Estimated EMI: '+moneyINR(emi)+' / month';
+}
+function calculateEligibility(){
+ const income=getNum('monthlyIncome'), existing=getNum('existingEMI'), annual=getNum('eligRate'), years=getNum('eligYears'), r=annual/1200, n=years*12;
+ const capacity=income*0.5-existing;
+ if(!(income>0&&existing>=0&&annual>0&&years>0)||capacity<=0){document.getElementById('eligResult').textContent='Please check the income, existing EMI, rate and tenure values.';return;}
+ const loan=capacity*(Math.pow(1+r,n)-1)/(r*Math.pow(1+r,n));
+ document.getElementById('eligResult').textContent='Indicative eligible loan: '+moneyINR(loan)+' (approx.)';
+}
+function sendHomeLoanLead(){
+ const name=document.getElementById('leadName').value.trim(), phone=document.getElementById('leadPhone').value.trim(), city=document.getElementById('leadCity').value.trim(), amount=document.getElementById('leadAmount').value.trim();
+ const err=document.getElementById('leadError');err.textContent='';
+ if(!name||!/^[0-9+() -]{10,16}$/.test(phone)){err.textContent='Please enter your name and a valid mobile number.';return;}
+ const msg='Hello, I need Home Loan assistance. Name: '+name+'. Mobile: '+phone+'. Property location: '+(city||'Not provided')+'. Approx. loan amount: '+(amount||'Not provided');
+ window.open('https://wa.me/917972048818?text='+encodeURIComponent(msg),'_blank','noopener');
+}
+calculateEMI();
+</script>
 </section><p class="text-center text-xs text-slate-500 mt-8">Loans And Financial Services · Goregaon East, Mumbai · <a href="index.html" class="underline text-blue-700">Back to Home</a></p></main></body></html>
