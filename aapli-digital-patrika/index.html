@@ -113,7 +113,7 @@
 <div><label>Background Music (ऐच्छिक)</label><input id="videoMusic" type="file" accept="audio/*"></div>
 <p class="hint">फोटो आणि व्हिडिओ क्लिप्स दोन्ही एकत्र वापरता येतील. क्लिप्स एकामागोमाग दाखवल्या जातील.</p>
 </div>
-<label>व्हिडिओ Template निवडा</label><select id="videoStyle"><option value="wedding">Wedding – Royal Gold</option><option value="engagement">Engagement – Elegant Pink</option><option value="haldi">Haldi – Yellow Celebration</option><option value="birthday">Birthday – Colourful Party</option></select>\n<label>व्हिडिओवर दिसणारा खास संदेश</label><input id="videoCaption" placeholder="उदा. आमच्या शुभविवाहास आपण सहकुटुंब उपस्थित राहावे">
+<label>व्हिडिओ Template निवडा</label><select id="videoStyle"><option value="wedding">Wedding – Royal Gold</option><option value="engagement">Engagement – Elegant Pink</option><option value="haldi">Haldi – Yellow Celebration</option><option value="birthday">Birthday – Colourful Party</option></select><label>व्हिडिओवर दिसणारा खास संदेश</label><input id="videoCaption" placeholder="उदा. आमच्या शुभविवाहास आपण सहकुटुंब उपस्थित राहावे">
 <div class="btns"><button type="button" id="makeVideoBtn" onclick="makeOneMinuteVideo()">1 मिनिटाचा व्हिडिओ तयार करा</button><button type="button" class="alt" onclick="stopVideo()">थांबवा</button></div>
 <p id="videoStatus" class="hint" aria-live="polite">व्हिडिओ तयार झाल्यावर खाली डाउनलोड लिंक दिसेल. Browser च्या क्षमतेनुसार WebM फाईल मिळेल; MP4 प्रत्येक browser मध्ये उपलब्ध नसते.</p>
 <video id="videoResult" controls playsinline style="display:none;width:100%;max-width:620px;margin-top:12px;border-radius:12px;background:#160b10"></video>
@@ -132,7 +132,6 @@ function resetForm(){if(confirm('सर्व माहिती Reset करा
 let videoStopRequested=false, videoRecorder=null, videoFrame=0, videoAudioContext=null;
 function stopVideo(){videoStopRequested=true;if(videoRecorder&&videoRecorder.state==='recording')videoRecorder.stop();$('videoStatus').textContent='व्हिडिओ थांबवला.'}
 function loadImageFile(file){return new Promise((resolve,reject)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>resolve({im,u});im.onerror=reject;im.src=u})}
-function drawCover(ctx,im,x,y,w,h){const s=Math.max(w/im.width,h/im.height),sw=w/s,sh=h/s,sx=(im.width-sw)/2,sy=(im.height-sh)/2;ctx.drawImage(im,sx,sy,sw,sh,x,y,w,h)}
 function loadVideoFile(file){return new Promise((resolve,reject)=>{const u=URL.createObjectURL(file);const v=document.createElement('video');v.preload='auto';v.muted=true;v.playsInline=true;v.onloadedmetadata=()=>resolve({kind:'video',el:v,u,duration:Number.isFinite(v.duration)?v.duration:0});v.onerror=reject;v.src=u;v.load()})}
 function drawCover(ctx,im,x,y,w,h){const iw=im.videoWidth||im.width,ih=im.videoHeight||im.height;const s=Math.max(w/iw,h/ih),sw=w/s,sh=h/s,sx=(iw-sw)/2,sy=(ih-sh)/2;ctx.drawImage(im,sx,sy,sw,sh,x,y,w,h)}
 async function makeOneMinuteVideo(){
@@ -176,11 +175,12 @@ async function makeOneMinuteVideo(){
 }
 
 
-function openEditor(){ $('editor-app').classList.remove('editor-hidden');$('editor-heading').classList.remove('editor-hidden');$('editor-heading').scrollIntoView({behavior:'smooth'});}
-function closeEditor(){ $('editor-app').classList.add('editor-hidden');$('editor-heading').classList.add('editor-hidden');$('home').scrollIntoView({behavior:'smooth'});}
-function chooseEvent(ev){const headings=Array.from(document.querySelectorAll('.landing h3.section-title'));const target=headings.find(h=>h.textContent.trim().includes(ev));if(target){target.scrollIntoView({behavior:'smooth',block:'start'});}else{$('designs').scrollIntoView({behavior:'smooth'});} } 
+function openEditor(){const app=$('editor-app'),heading=$('editor-heading');if(!app||!heading)return;app.classList.remove('editor-hidden');heading.classList.remove('editor-hidden');app.style.display='grid';heading.style.display='block';heading.scrollIntoView({behavior:'smooth',block:'start'});}
+function closeEditor(){const app=$('editor-app'),heading=$('editor-heading');if(app){app.classList.add('editor-hidden');app.style.removeProperty('display');}if(heading){heading.classList.add('editor-hidden');heading.style.removeProperty('display');}const home=$('home');if(home)home.scrollIntoView({behavior:'smooth'});}
+function chooseEvent(ev){const headings=Array.from(document.querySelectorAll('.landing h3.section-title'));const target=headings.find(h=>h.textContent.trim().includes(ev));if(target){target.scrollIntoView({behavior:'smooth',block:'start'});}else{const designs=$('designs');if(designs)designs.scrollIntoView({behavior:'smooth'});} }
 function filterTemplates(query){const q=(query||'').trim().toLocaleLowerCase();document.querySelectorAll('.landing .template-card').forEach(card=>{const hay=(card.innerText||'').toLocaleLowerCase();card.style.display=(!q||hay.includes(q))?'':'none';});document.querySelectorAll('.landing .template-grid').forEach(grid=>{const cards=Array.from(grid.querySelectorAll('.template-card'));const heading=grid.previousElementSibling;const visible=cards.some(c=>c.style.display!=='none');if(heading&&heading.classList.contains('section-sub'))heading.style.display=visible?'':'none';});}
-function chooseTemplate(t,ev){openEditor();$('theme').value=t;$('event').value=ev;update();$('editor-app').scrollIntoView({behavior:'smooth'});}
-function openVideoEditor(){openEditor();$('video-maker').scrollIntoView({behavior:'smooth'});}
+function chooseTemplate(t,ev){openEditor();$('theme').value=t;$('event').value=ev;update();$('editor-app').scrollIntoView({behavior:'smooth',block:'start'});}
+function openVideoEditor(){openEditor();const video=$('video-maker');if(video)video.scrollIntoView({behavior:'smooth',block:'start'});}
+window.openEditor=openEditor;window.closeEditor=closeEditor;window.chooseEvent=chooseEvent;window.chooseTemplate=chooseTemplate;window.openVideoEditor=openVideoEditor;window.filterTemplates=filterTemplates;window.shareInvite=shareInvite;window.resetForm=resetForm;window.makeOneMinuteVideo=makeOneMinuteVideo;window.stopVideo=stopVideo;
 update();
 </script></body></html>
