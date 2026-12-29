@@ -57,13 +57,60 @@
 .card.template-t20:before,.card.template-t20:after{content:"✦";font-size:44px;color:#77748f}
 @media(max-width:520px){.card{padding:30px 18px;min-height:520px}.card.template-t1,.card.template-t8,.card.template-t15{outline-offset:-12px}}
 
+
+/* Premium visual refresh */
+:root{--wine:#531126;--gold:#d8ad58;--cream:#fff8eb;--ink:#35232a}
+body{background:radial-gradient(circle at 12% 8%,#fff8e9 0,transparent 27%),linear-gradient(180deg,#fffaf4 0%,#f5e9e7 48%,#fffaf4 100%);color:#39252b}
+header{position:relative;overflow:hidden;padding:34px 18px 30px;background:linear-gradient(120deg,#350b1b 0%,#6e1c36 48%,#9c5360 100%);border-bottom:4px solid #d8ad58}
+header:before,header:after{content:"❀  ✧  ❀";position:absolute;color:#f3d58f;opacity:.34;font-size:35px;letter-spacing:15px;top:18px}
+header:before{left:-12px}header:after{right:-12px}
+header h1{font-family:Georgia,"Noto Serif Devanagari",serif;letter-spacing:.4px;text-shadow:0 3px 15px #17040b88}
+header p{font-size:15px;letter-spacing:.4px}
+.site-nav{position:sticky;top:0;z-index:30;background:#3d0d20!important;border-bottom:1px solid #d6ad62;box-shadow:0 8px 22px #2c0a171f}
+.site-nav a{padding:8px 13px;border-radius:30px;transition:.2s}
+.site-nav a:hover{background:#ffffff20;color:#ffe2a1}
+.landing{padding-top:30px}
+.hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid #d8ad58;box-shadow:0 20px 50px #51142a24;background:radial-gradient(circle at 50% 0%,#9d5365 0,#6b1b36 43%,#350b1b 100%);padding:62px 30px}
+.hero:before{content:"";position:absolute;inset:13px;border:1px solid #e7c77f;border-radius:19px;opacity:.75;pointer-events:none}
+.hero:after{content:"❦";position:absolute;right:5%;bottom:-75px;font-size:260px;line-height:1;color:#f1d18b;opacity:.09;z-index:-1}
+.hero>div:first-child{filter:drop-shadow(0 4px 9px #1b0710);margin-bottom:12px}
+.hero h2{font-family:Georgia,"Noto Serif Devanagari",serif;text-shadow:0 3px 12px #23071166}
+.hero p{color:#fff1dd}
+.hero .cta{border:1px solid #ffe4a3;box-shadow:0 7px 18px #21071155;background:linear-gradient(135deg,#ffe7a5,#d6a64b);transition:transform .2s,box-shadow .2s}
+.hero .cta:hover{transform:translateY(-2px);box-shadow:0 12px 25px #21071166}
+.section-title{font-family:Georgia,"Noto Serif Devanagari",serif;color:#64172f;text-shadow:0 1px #fff}
+.section-sub{max-width:720px;margin-left:auto;margin-right:auto}
+.category-card,.template-card,.step-card{border:1px solid #e5d1b0;border-radius:20px;background:linear-gradient(155deg,#fff 0%,#fffaf1 100%);box-shadow:0 10px 28px #4c17200d;transition:transform .22s,box-shadow .22s,border-color .22s}
+.category-card:hover,.template-card:hover{transform:translateY(-5px);border-color:#d5a64f;box-shadow:0 18px 36px #4c17201c}
+.category-art{height:150px;border:1px solid #ead5ae;box-shadow:inset 0 0 0 5px #ffffff80,0 6px 16px #4c17200b;font-size:62px}
+.template-card{padding:15px}
+.template-art{position:relative;height:225px;border-width:8px;border-radius:12px;box-shadow:inset 0 0 0 5px #ffffff9c,0 8px 20px #4c172015;overflow:hidden}
+.template-art:before,.template-art:after{content:"❦";position:absolute;font-size:28px;opacity:.5}
+.template-art:before{top:7px;left:10px}.template-art:after{bottom:7px;right:10px}
+.template-art strong{font-family:Georgia,"Noto Serif Devanagari",serif;font-size:26px;text-shadow:0 1px #fff}
+.template-art small{font-size:13px}
+.template-card h3{font-family:Georgia,serif;font-size:18px}
+.template-card button,.category-card button{background:linear-gradient(135deg,#6b1934,#3d0d20);border:1px solid #d5aa60;box-shadow:0 4px 12px #50112620}
+.template-card button:hover,.category-card button:hover{background:linear-gradient(135deg,#8b2c48,#501126)}
+.step-card{padding:22px 18px}
+.step-num{width:44px;height:44px;border:1px solid #e0bd76;background:#fff2d7;color:#681b35}
+.editor-heading{background:#fff8eb;border:1px solid #e4c98e;border-radius:18px;padding:20px;margin-top:24px;box-shadow:0 8px 25px #50112610}
+.panel,.preview-wrap{border:1px solid #ead8b8;border-radius:20px;box-shadow:0 12px 34px #50112610}
+.panel h2,.preview-wrap h2{font-family:Georgia,"Noto Serif Devanagari",serif}
+input:focus,select:focus,textarea:focus{outline:2px solid #d8ad58;border-color:#9b6b36;box-shadow:0 0 0 4px #d8ad5824}
+button{transition:filter .18s,transform .18s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.card{border-radius:4px;box-shadow:0 18px 42px #4c172022}
+.site-footer{background:linear-gradient(120deg,#350b1b,#741b35);color:#f9e8c6;border-top:3px solid #d8ad58}
+@media(max-width:760px){.hero{padding:42px 20px}.category-art{height:125px}.template-art{height:205px}.site-nav{gap:5px}.site-nav a{padding:7px 9px;font-size:13px}}
+
 </style>
 </head>
 <body>
-<header><h1>🌸 Aapli Digital Patrika</h1><p>तुमची पत्रिका, तुमच्या हाताने — सोप्या पद्धतीने तयार करा</p></header>
+<header><h1>🌸 Aapli Digital Patrika 🌸</h1><p>तुमच्या आनंदाच्या क्षणांना द्या सुंदर, राजेशाही निमंत्रणाची सजावट</p></header>
 <nav class="site-nav" style="background:#681b35;padding:12px"><a href="#categories">प्रकार</a><a href="#designs">पत्रिका डिझाइन्स</a><a href="#how">कसे तयार कराल?</a><a href="#editor" onclick="openEditor();return false">पत्रिका तयार करा</a></nav>
 <section class="landing" id="home">
- <div class="hero"><div style="font-size:44px">🌸 💍 🌼</div><h2>तुमच्या खास क्षणांसाठी सुंदर डिजिटल निमंत्रण</h2><p>लग्न, साखरपुडा, हळद, वाढदिवस आणि इतर कार्यक्रमांसाठी स्वतःची आकर्षक पत्रिका किंवा व्हिडिओ निमंत्रण तयार करा.</p><button class="cta" onclick="openEditor()">आता मोफत पत्रिका तयार करा →</button></div>
+ <div class="hero"><div style="font-size:44px">॥ श्री गणेशाय नमः ॥<br>🌸 ❦ 💍 ❦ 🌸</div><h2>तुमच्या खास क्षणांसाठी सुंदर डिजिटल निमंत्रण</h2><p>लग्न, साखरपुडा, हळद, वाढदिवस आणि इतर कार्यक्रमांसाठी स्वतःची आकर्षक पत्रिका किंवा व्हिडिओ निमंत्रण तयार करा.</p><button class="cta" onclick="openEditor()">आता मोफत पत्रिका तयार करा →</button></div>
  <h2 class="section-title" id="categories">कशासाठी पत्रिका हवी आहे?</h2><p class="section-sub">तुमचा कार्यक्रम निवडा आणि आवडती डिझाइन तयार करा.</p>
  <div class="category-grid">
   <div class="category-card" onclick="chooseEvent('शुभविवाह')"><div class="category-art">💍</div><h3>शुभविवाह</h3><p>पारंपरिक आणि आधुनिक Wedding Invitations</p><button>डिझाइन्स पहा</button></div>
