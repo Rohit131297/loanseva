@@ -108,8 +108,10 @@
 <h2>🎬 1 मिनिट Video Invitation Maker</h2>
 <p class="hint">तुमचे फोटो आणि माहिती वापरून 60 सेकंदांचा स्लाइडशो व्हिडिओ तयार करा. फोटो आणि संगीत तुमच्या ब्राउजरमध्येच प्रक्रिया होतात.</p>
 <div class="row">
-<div><label>व्हिडिओसाठी फोटो निवडा (कमीत कमी 1)</label><input id="videoPhotos" type="file" accept="image/*" multiple></div>
+<div><label>फोटो निवडा (ऐच्छिक)</label><input id="videoPhotos" type="file" accept="image/*" multiple></div>
+<div><label>व्हिडिओ क्लिप्स निवडा (ऐच्छिक)</label><input id="videoClips" type="file" accept="video/*" multiple></div>
 <div><label>Background Music (ऐच्छिक)</label><input id="videoMusic" type="file" accept="audio/*"></div>
+<p class="hint">फोटो आणि व्हिडिओ क्लिप्स दोन्ही एकत्र वापरता येतील. क्लिप्स एकामागोमाग दाखवल्या जातील.</p>
 </div>
 <label>व्हिडिओ Template निवडा</label><select id="videoStyle"><option value="wedding">Wedding – Royal Gold</option><option value="engagement">Engagement – Elegant Pink</option><option value="haldi">Haldi – Yellow Celebration</option><option value="birthday">Birthday – Colourful Party</option></select>\n<label>व्हिडिओवर दिसणारा खास संदेश</label><input id="videoCaption" placeholder="उदा. आमच्या शुभविवाहास आपण सहकुटुंब उपस्थित राहावे">
 <div class="btns"><button type="button" id="makeVideoBtn" onclick="makeOneMinuteVideo()">1 मिनिटाचा व्हिडिओ तयार करा</button><button type="button" class="alt" onclick="stopVideo()">थांबवा</button></div>
@@ -131,25 +133,45 @@ let videoStopRequested=false, videoRecorder=null, videoFrame=0, videoAudioContex
 function stopVideo(){videoStopRequested=true;if(videoRecorder&&videoRecorder.state==='recording')videoRecorder.stop();$('videoStatus').textContent='व्हिडिओ थांबवला.'}
 function loadImageFile(file){return new Promise((resolve,reject)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>resolve({im,u});im.onerror=reject;im.src=u})}
 function drawCover(ctx,im,x,y,w,h){const s=Math.max(w/im.width,h/im.height),sw=w/s,sh=h/s,sx=(im.width-sw)/2,sy=(im.height-sh)/2;ctx.drawImage(im,sx,sy,sw,sh,x,y,w,h)}
+function loadVideoFile(file){return new Promise((resolve,reject)=>{const u=URL.createObjectURL(file);const v=document.createElement('video');v.preload='auto';v.muted=true;v.playsInline=true;v.onloadedmetadata=()=>resolve({kind:'video',el:v,u,duration:Number.isFinite(v.duration)?v.duration:0});v.onerror=reject;v.src=u;v.load()})}
+function drawCover(ctx,im,x,y,w,h){const iw=im.videoWidth||im.width,ih=im.videoHeight||im.height;const s=Math.max(w/iw,h/ih),sw=w/s,sh=h/s,sx=(iw-sw)/2,sy=(ih-sh)/2;ctx.drawImage(im,sx,sy,sw,sh,x,y,w,h)}
 async function makeOneMinuteVideo(){
- const files=Array.from($('videoPhotos').files||[]);if(!files.length){alert('कृपया व्हिडिओसाठी किमान एक फोटो निवडा.');return}
+ const photoFiles=Array.from($('videoPhotos').files||[]),clipFiles=Array.from($('videoClips').files||[]);
+ if(!photoFiles.length&&!clipFiles.length){alert('कृपया किमान एक फोटो किंवा व्हिडिओ क्लिप निवडा.');return}
  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){alert('तुमचा browser video recording support करत नाही. कृपया Chrome किंवा Edge वापरा.');return}
- const btn=$('makeVideoBtn');btn.disabled=true;videoStopRequested=false;$('videoDownload').style.display='none';$('videoResult').style.display='none';$('videoStatus').textContent='फोटो लोड होत आहेत...';
- let loaded=[];try{for(const f of files){if(!f.type.startsWith('image/'))continue;loaded.push(await loadImageFile(f))}}catch(e){$('videoStatus').textContent='फोटो लोड करता आले नाहीत.';btn.disabled=false;return}
- if(!loaded.length){$('videoStatus').textContent='योग्य फोटो निवडा.';btn.disabled=false;return}
+ const btn=$('makeVideoBtn');btn.disabled=true;videoStopRequested=false;$('videoDownload').style.display='none';$('videoResult').style.display='none';$('videoStatus').textContent='फोटो आणि व्हिडिओ क्लिप्स लोड होत आहेत...';
+ let loaded=[];
+ try{for(const f of photoFiles){if(f.type.startsWith('image/'))loaded.push(await loadImageFile(f).then(o=>({kind:'image',el:o.im,u:o.u,duration:0})))}
+ for(const f of clipFiles){if(f.type.startsWith('video/'))loaded.push(await loadVideoFile(f))}}
+ catch(e){$('videoStatus').textContent='फोटो किंवा व्हिडिओ क्लिप लोड करता आली नाही.';btn.disabled=false;loaded.forEach(o=>URL.revokeObjectURL(o.u));return}
+ if(!loaded.length){$('videoStatus').textContent='योग्य फोटो किंवा व्हिडिओ फाईल निवडा.';btn.disabled=false;return}
  const canvas=$('videoCanvas'),ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
- const groom=$('groom').value||'वराचे नाव',bride=$('bride').value||'वधूचे नाव',date=fmtDate($('date').value),venue=$('venue').value||'कार्यक्रमाचे स्थळ',family=$('family').value||'आपला परिवार',caption=$('videoCaption').value||$('message').value||'आपण सहकुटुंब उपस्थित राहावे';\n const styles={wedding:{accent:'#f5d58a',title:'शुभविवाह सोहळा',symbol:'♥'},engagement:{accent:'#ffd1dc',title:'साखरपुडा समारंभ',symbol:'💍'},haldi:{accent:'#ffe45e',title:'हळदी समारंभ',symbol:'✿'},birthday:{accent:'#9ff3ff',title:'वाढदिवसाच्या हार्दिक शुभेच्छा',symbol:'🎉'}};const style=styles[$('videoStyle').value]||styles.wedding;
+ const groom=$('groom').value||'वराचे नाव',bride=$('bride').value||'वधूचे नाव',date=fmtDate($('date').value),venue=$('venue').value||'कार्यक्रमाचे स्थळ',family=$('family').value||'आपला परिवार',caption=$('videoCaption').value||$('message').value||'आपण सहकुटुंब उपस्थित राहावे';
+ const styles={wedding:{accent:'#f5d58a',title:'शुभविवाह सोहळा',symbol:'♥'},engagement:{accent:'#ffd1dc',title:'साखरपुडा समारंभ',symbol:'💍'},haldi:{accent:'#ffe45e',title:'हळदी समारंभ',symbol:'✿'},birthday:{accent:'#9ff3ff',title:'वाढदिवसाच्या हार्दिक शुभेच्छा',symbol:'🎉'}};
+ const style=styles[$('videoStyle').value]||styles.wedding;
  const stream=canvas.captureStream(30);let audioEl=null,audioUrl=null;
  try{
   const music=$('videoMusic').files[0];
   if(music&&window.AudioContext){audioUrl=URL.createObjectURL(music);audioEl=new Audio();audioEl.src=audioUrl;audioEl.loop=true;audioEl.volume=.75;videoAudioContext=new AudioContext();const src=videoAudioContext.createMediaElementSource(audioEl);const dest=videoAudioContext.createMediaStreamDestination();src.connect(dest);src.connect(videoAudioContext.destination);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));await videoAudioContext.resume();await audioEl.play()}
  }catch(e){$('videoStatus').textContent='संगीत सुरू झाले नाही; संगीताशिवाय व्हिडिओ तयार होईल.'}
  const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
- let chunks=[];try{videoRecorder=new MediaRecorder(stream,mime?{mimeType:mime}:{});videoRecorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};videoRecorder.onstop=()=>{const blob=new Blob(chunks,{type:videoRecorder.mimeType||'video/webm'});const url=URL.createObjectURL(blob);$('videoResult').src=url;$('videoResult').style.display='block';$('videoDownload').href=url;$('videoDownload').style.display='inline-block';$('videoStatus').textContent='तुमचा 1 मिनिटाचा व्हिडिओ तयार झाला! खाली Preview किंवा Download करा.';btn.disabled=false;stream.getTracks().forEach(t=>t.stop());if(audioEl){audioEl.pause();audioEl.src=''}if(videoAudioContext)videoAudioContext.close();loaded.forEach(o=>URL.revokeObjectURL(o.u));if(audioUrl)URL.revokeObjectURL(audioUrl)};
+ let chunks=[];
+ try{
+  videoRecorder=new MediaRecorder(stream,mime?{mimeType:mime}:{});
+  videoRecorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  videoRecorder.onstop=()=>{const blob=new Blob(chunks,{type:videoRecorder.mimeType||'video/webm'});const url=URL.createObjectURL(blob);$('videoResult').src=url;$('videoResult').style.display='block';$('videoDownload').href=url;$('videoDownload').style.display='inline-block';$('videoStatus').textContent='तुमचे फोटो आणि व्हिडिओ क्लिप्स असलेले 1 मिनिटाचे निमंत्रण तयार झाले! Preview किंवा Download करा.';btn.disabled=false;stream.getTracks().forEach(t=>t.stop());if(audioEl){audioEl.pause();audioEl.src=''}if(videoAudioContext)videoAudioContext.close();loaded.forEach(o=>{if(o.kind==='video')o.el.pause();URL.revokeObjectURL(o.u)});if(audioUrl)URL.revokeObjectURL(audioUrl)};
   videoRecorder.start(500);
  }catch(e){$('videoStatus').textContent='Recording सुरू करता आले नाही. Chrome/Edge मध्ये पुन्हा प्रयत्न करा.';btn.disabled=false;return}
- const start=performance.now();
- function frame(now){if(videoStopRequested||!videoRecorder||videoRecorder.state!=='recording')return;const elapsed=(now-start)/1000;const idx=Math.min(loaded.length-1,Math.floor(elapsed/60*loaded.length));const local=(elapsed/60*loaded.length)%1;ctx.fillStyle='#24111a';ctx.fillRect(0,0,W,H);const im=loaded[idx].im;ctx.save();const zoom=1.03+local*.05;ctx.translate(W/2,H/2);ctx.scale(zoom,zoom);drawCover(ctx,im,-W/2,-H/2,W,H);ctx.restore();const grad=ctx.createLinearGradient(0,H*.48,0,H);grad.addColorStop(0,'rgba(20,5,12,0)');grad.addColorStop(1,'rgba(20,5,12,.88)');ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);ctx.textAlign='center';ctx.fillStyle=style.accent;ctx.font='bold 34px sans-serif';ctx.fillText(style.title,W/2,70);ctx.fillStyle='#fff';ctx.font='bold 56px sans-serif';ctx.fillText(groom+'  '+style.symbol+'  '+bride,W/2,H-205,1150);ctx.font='30px sans-serif';ctx.fillText(caption,W/2,H-145,1120);ctx.font='26px sans-serif';ctx.fillText([date,venue].filter(Boolean).join('  |  '),W/2,H-92,1120);ctx.fillStyle=style.accent;ctx.font='bold 25px sans-serif';ctx.fillText(family,W/2,H-42,1100);if(elapsed>=60){videoRecorder.stop();return}videoFrame=requestAnimationFrame(frame)}
+ const start=performance.now();let activeIndex=-1;
+ function frame(now){
+  if(videoStopRequested||!videoRecorder||videoRecorder.state!=='recording')return;
+  const elapsed=(now-start)/1000,segment=60/loaded.length,idx=Math.min(loaded.length-1,Math.floor(elapsed/segment)),local=(elapsed-idx*segment)/segment,asset=loaded[idx];
+  if(idx!==activeIndex){if(activeIndex>=0&&loaded[activeIndex].kind==='video')loaded[activeIndex].el.pause();activeIndex=idx;if(asset.kind==='video'){asset.el.currentTime=0;asset.el.playbackRate=asset.duration>segment?Math.min(4,asset.duration/segment):1;asset.el.play().catch(()=>{})}}
+  ctx.fillStyle='#24111a';ctx.fillRect(0,0,W,H);
+  if(asset.kind==='video'){if(asset.el.readyState>=2)drawCover(ctx,asset.el,0,0,W,H)}else{ctx.save();const zoom=1.03+local*.05;ctx.translate(W/2,H/2);ctx.scale(zoom,zoom);drawCover(ctx,asset.el,-W/2,-H/2,W,H);ctx.restore()}
+  const grad=ctx.createLinearGradient(0,H*.48,0,H);grad.addColorStop(0,'rgba(20,5,12,0)');grad.addColorStop(1,'rgba(20,5,12,.88)');ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);ctx.textAlign='center';ctx.fillStyle=style.accent;ctx.font='bold 34px sans-serif';ctx.fillText(style.title,W/2,70);ctx.fillStyle='#fff';ctx.font='bold 56px sans-serif';ctx.fillText(groom+'  '+style.symbol+'  '+bride,W/2,H-205,1150);ctx.font='30px sans-serif';ctx.fillText(caption,W/2,H-145,1120);ctx.font='26px sans-serif';ctx.fillText([date,venue].filter(Boolean).join('  |  '),W/2,H-92,1120);ctx.fillStyle=style.accent;ctx.font='bold 25px sans-serif';ctx.fillText(family,W/2,H-42,1100);
+  if(elapsed>=60){videoRecorder.stop();return}videoFrame=requestAnimationFrame(frame)
+ }
  $('videoStatus').textContent='व्हिडिओ रेकॉर्ड होत आहे... 60 सेकंद पूर्ण होईपर्यंत ही विंडो उघडी ठेवा.';videoFrame=requestAnimationFrame(frame);
 }
 
